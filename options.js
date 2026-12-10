@@ -10,7 +10,7 @@
     document.documentElement.dataset.theme = t;
     $('#theme').innerHTML = icon(t === 'dark' ? 'sun' : 'moon');
     document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === S.theme));
-    ['showFloating', 'rememberSites'].forEach(k => $('#' + k).checked = S[k]);
+    ['showFloating', 'rememberSites', 'vazirmatn'].forEach(k => $('#' + k).checked = S[k]);
     $('#keys').innerHTML = '';
     for (const k of Object.keys(LABELS)) {
       const row = document.createElement('div'); row.className = 'row';
@@ -44,7 +44,7 @@
   hydrate();
   $('#theme').onclick = () => save({ theme: effectiveTheme(S) === 'dark' ? 'light' : 'dark' });
   document.querySelectorAll('#themeSeg button').forEach(b => b.onclick = () => save({ theme: b.dataset.t }));
-  ['showFloating', 'rememberSites'].forEach(k => $('#' + k).onchange = e => save({ [k]: e.target.checked }));
+  ['showFloating', 'rememberSites', 'vazirmatn'].forEach(k => $('#' + k).onchange = e => save({ [k]: e.target.checked }));
   $('#reset').onclick = async () => {
     try { await api.storage.sync.remove('settings'); S = await getSettings(); render(); toast('Settings restored to defaults'); }
     catch { toast('Couldn\u2019t restore defaults'); }

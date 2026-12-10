@@ -16,6 +16,10 @@
 
   $('#reset').title = S.shortcuts.resetAll || '';
 
+  const auto = $('#autoRtl');
+  auto.checked = !!S.autoRtl;
+  auto.onchange = async () => { S.autoRtl = auto.checked; await saveSettings({ autoRtl: auto.checked }); };
+
   const [tab] = await api.tabs.query({ active: true, currentWindow: true });
   const send = m => api.tabs.sendMessage(tab.id, m).catch(() => null);
   const mark = p => document.querySelectorAll('#page button').forEach(b => b.classList.toggle('on', b.dataset.dir === p));

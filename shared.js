@@ -4,6 +4,8 @@ globalThis.Alignly = (() => {
     theme: 'auto',            // auto | light | dark
     showFloating: true,       // mini toolbar after selecting text
     rememberSites: true,      // remember page alignment per website
+    autoRtl: false,           // detect RTL-language lines (Persian, Arabic, Hebrew…) and set them RTL
+    vazirmatn: true,          // use the Vazirmatn font for Persian / Arabic text (independent of autoRtl)
     shortcuts: {
       selToggle: 'Alt+Shift+S',   // flip selection left <-> right
       pageToggle: 'Alt+Shift+E',  // flip whole page left <-> right
